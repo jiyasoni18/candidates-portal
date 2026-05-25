@@ -1,0 +1,684 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0e1117;
+    --bg2: #151a24;
+    --bg3: #1c2333;
+    --bg4: #232d40;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text1: #f0f2f7;
+    --text2: #8b95a8;
+    --text3: #5a6478;
+    --coral: #e8614a;
+    --coral2: #ff8570;
+    --coral-bg: rgba(232,97,74,0.12);
+    --teal: #2ec4a0;
+    --teal-bg: rgba(46,196,160,0.1);
+    --amber: #f0a830;
+    --amber-bg: rgba(240,168,48,0.1);
+    --blue: #4a90d9;
+    --blue-bg: rgba(74,144,217,0.1);
+    --green: #52c97a;
+    --green-bg: rgba(82,201,122,0.1);
+    --purple: #9b7fe8;
+    --purple-bg: rgba(155,127,232,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #root {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text1);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  .hero {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 36px 36px;
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .score-ring-wrap {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 110px;
+    height: 110px;
+  }
+
+  .score-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .score-ring-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-num span:first-child {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+  }
+  .score-ring-num span:last-child {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  .readiness-badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: rgba(46,196,160,0.15);
+    color: var(--teal);
+    border: 1px solid rgba(46,196,160,0.25);
+    white-space: nowrap;
+  }
+
+  .hero-content { flex: 1; }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .hero-role { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+
+  .hero-impression {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    border-left: 2px solid var(--coral);
+    padding-left: 14px;
+    margin-bottom: 20px;
+  }
+
+  .session-bar-wrap {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .session-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .session-bar-top span:first-child { font-size: 12px; color: var(--text2); }
+  .session-bar-top span:last-child { font-size: 12px; font-weight: 500; color: var(--teal); }
+  .bar-track {
+    height: 5px;
+    background: var(--bg4);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--teal), #4af0c8);
+    transition: width 1s ease;
+  }
+  .session-meta { font-size: 11px; color: var(--text3); }
+
+  .body { padding: 28px 36px; display: flex; flex-direction: column; gap: 28px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .dims-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .dim-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .dim-card:hover { border-color: var(--border2); }
+
+  .dim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .dim-name { font-size: 13px; font-weight: 500; color: var(--text1); }
+  .dim-verdict {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  .dim-score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .dim-score { font-family: 'DM Serif Display', serif; font-size: 28px; color: #fff; }
+  .dim-score-max { font-size: 12px; color: var(--text3); }
+
+  .dim-bar-track {
+    height: 3px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .dim-bar-fill { height: 100%; border-radius: 2px; }
+
+  .dim-evidence {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    border-left: 1.5px solid var(--border2);
+    padding-left: 10px;
+  }
+
+  .qb-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .qb-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .qb-item:hover { border-color: var(--border2); }
+  .qb-item.open .qb-body { display: block; }
+  .qb-item.open .qb-chevron { transform: rotate(180deg); }
+
+  .qb-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .rating-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .rating-dot.strong { background: var(--green); }
+  .rating-dot.partial { background: var(--amber); }
+  .rating-dot.missed { background: var(--coral); }
+
+  .qb-question { flex: 1; font-size: 13px; color: var(--text1); line-height: 1.45; }
+
+  .rating-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .rating-pill.strong { background: var(--green-bg); color: var(--green); }
+  .rating-pill.partial { background: var(--amber-bg); color: var(--amber); }
+  .rating-pill.missed { background: var(--coral-bg); color: var(--coral2); }
+
+  .qb-chevron {
+    font-size: 14px;
+    color: var(--text3);
+    transition: transform 0.2s;
+  }
+
+  .qb-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .qb-summary {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .qb-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .qb-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .qb-tag.good { background: var(--green-bg); color: var(--green); }
+  .qb-tag-label { font-weight: 500; }
+
+  .qb-coaching {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .qb-coaching strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--coral2);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .patterns-list { display: flex; flex-direction: column; gap: 10px; }
+  .pattern-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .pattern-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .pattern-icon.positive { background: var(--green-bg); color: var(--green); }
+  .pattern-icon.negative { background: var(--coral-bg); color: var(--coral2); }
+  .pattern-name { font-size: 13px; font-weight: 500; color: var(--text1); margin-bottom: 4px; }
+  .pattern-obs { font-size: 12px; color: var(--text2); line-height: 1.55; margin-bottom: 6px; }
+  .pattern-tip {
+    font-size: 12px;
+    color: var(--amber);
+    background: var(--amber-bg);
+    padding: 6px 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+  }
+
+  .action-list { display: flex; flex-direction: column; gap: 8px; }
+  .action-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .action-num {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--coral-bg);
+    color: var(--coral2);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .action-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .prep-list { display: flex; flex-direction: column; gap: 8px; }
+  .prep-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .prep-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .prep-topic { font-size: 13px; color: var(--text1); margin-bottom: 3px; font-weight: 500; }
+  .prep-why { font-size: 12px; color: var(--text2); line-height: 1.5; }
+</style>
+
+<div id="root">
+  <div class="hero">
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="55" cy="55" r="48" stroke="#1c2333" stroke-width="8"/>
+          <circle cx="55" cy="55" r="48" stroke="#e8614a" stroke-width="8"
+            stroke-dasharray="301.6"
+            stroke-dashoffset="90.5"
+            stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-num">
+          <span>72</span>
+          <span>/100</span>
+        </div>
+      </div>
+      <div class="readiness-badge">Almost There</div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-name">Arjun Mehta</div>
+      <div class="hero-role">Practicing for: AI Developer · Junior Level</div>
+      <div class="hero-impression">
+        Arjun gave a clear walkthrough of his NLP classification project and named specific tools with confidence — that was the session's strongest moment. Where answers dropped was on the "biggest challenge" question, where he described the problem but stopped short of explaining what he actually did to fix it. Communication was structured throughout, though a few answers ran long before landing the point.
+      </div>
+      <div class="session-bar-wrap">
+        <div class="session-bar-top">
+          <span>Session Completion</span>
+          <span>75% · 6 of 8 questions</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: 75%"></div>
+        </div>
+        <div class="session-meta">14 turns analyzed · Session ended early</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="section-label">Performance Dimensions</div>
+      <div class="dims-grid">
+
+        <div class="dim-card">
+          <div class="dim-top">
+            <div class="dim-name">Answer Clarity</div>
+            <div class="dim-verdict" style="background: var(--teal-bg); color: var(--teal);">Strong</div>
+          </div>
+          <div class="dim-score-row">
+            <div class="dim-score">78</div>
+            <div class="dim-score-max">/100</div>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill" style="width: 78%; background: var(--teal);"></div>
+          </div>
+          <div class="dim-evidence">Answered most questions directly. One notable deflection on the challenge question — described the situation but never got to his own action.</div>
+        </div>
+
+        <div class="dim-card">
+          <div class="dim-top">
+            <div class="dim-name">Explanation Quality</div>
+            <div class="dim-verdict" style="background: var(--green-bg); color: var(--green);">Excellent</div>
+          </div>
+          <div class="dim-score-row">
+            <div class="dim-score">84</div>
+            <div class="dim-score-max">/100</div>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill" style="width: 84%; background: var(--green);"></div>
+          </div>
+          <div class="dim-evidence">Explained the NLP project clearly — what it did, his specific role, and the accuracy improvement. No contradictions with resume.</div>
+        </div>
+
+        <div class="dim-card">
+          <div class="dim-top">
+            <div class="dim-name">Communication Structure</div>
+            <div class="dim-verdict" style="background: var(--amber-bg); color: var(--amber);">Average</div>
+          </div>
+          <div class="dim-score-row">
+            <div class="dim-score">64</div>
+            <div class="dim-score-max">/100</div>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill" style="width: 64%; background: var(--amber);"></div>
+          </div>
+          <div class="dim-evidence">Answers had good content but consistently ran past the conclusion. Two answers circled back to the starting point after already making it.</div>
+        </div>
+
+        <div class="dim-card">
+          <div class="dim-top">
+            <div class="dim-name">Engagement & Effort</div>
+            <div class="dim-verdict" style="background: var(--teal-bg); color: var(--teal);">Strong</div>
+          </div>
+          <div class="dim-score-row">
+            <div class="dim-score">76</div>
+            <div class="dim-score-max">/100</div>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill" style="width: 76%; background: var(--teal);"></div>
+          </div>
+          <div class="dim-evidence">Clearly put genuine effort into every answer. Energy stayed consistent, even on harder questions. Came across as interested and prepared.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Question Breakdown</div>
+      <div class="qb-list" id="qbList">
+
+        <div class="qb-item open">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot strong"></div>
+            <div class="qb-question">Tell me about a project you've built that you're most proud of.</div>
+            <div class="rating-pill strong">Strong</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Described the NLP text classification system clearly — explained what it did, his specific contribution (fine-tuning BERT), and the outcome (12% accuracy improvement over baseline). Used correct terminology throughout.</div>
+            <div class="qb-tags">
+              <div class="qb-tag good"><span class="qb-tag-label">Specific outcome given</span></div>
+              <div class="qb-tag good"><span class="qb-tag-label">Named his own contribution</span></div>
+            </div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              Good answer. To make it even stronger, add one sentence on what you'd do differently — interviewers remember candidates who show self-awareness alongside success.
+            </div>
+          </div>
+        </div>
+
+        <div class="qb-item">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot partial"></div>
+            <div class="qb-question">Describe a technical challenge you faced and how you resolved it.</div>
+            <div class="rating-pill partial">Partial</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Described the challenge well — data imbalance in the training set. But the answer stopped at identifying the problem. Did not explain what specific steps were taken to fix it or what the outcome was.</div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              A stronger answer would continue past the problem: what did you actually do? (e.g. SMOTE, class weights, resampling) and what happened as a result? The structure you want is: situation → what you did → outcome.
+            </div>
+          </div>
+        </div>
+
+        <div class="qb-item">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot strong"></div>
+            <div class="qb-question">What interests you about this AI Developer role specifically?</div>
+            <div class="rating-pill strong">Strong</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Gave a specific answer — mentioned wanting to work on production ML systems rather than just research projects, and connected it to their background in deploying the NLP model via FastAPI.</div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              Solid. You tied your past work to a specific desire — that's exactly what interviewers want to hear. No major changes needed.
+            </div>
+          </div>
+        </div>
+
+        <div class="qb-item">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot missed"></div>
+            <div class="qb-question">How do you approach debugging a model that's underperforming in production?</div>
+            <div class="rating-pill missed">Missed</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Gave a general answer about "checking the data" and "looking at logs" — no structured debugging approach, no mention of monitoring tools, no example from their own experience.</div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              Prepare a concrete answer here before your real interview. Structure it as a process: how do you detect the problem, isolate it, and fix it? Reference a real tool or metric you've actually used (e.g. comparing train vs serving data distributions, checking feature drift).
+            </div>
+          </div>
+        </div>
+
+        <div class="qb-item">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot partial"></div>
+            <div class="qb-question">Walk me through how you would design a data pipeline for a real-time ML system.</div>
+            <div class="rating-pill partial">Partial</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Mentioned Kafka and a feature store conceptually but couldn't connect the components into a coherent flow. Said "something like Kafka then maybe a feature store" without explaining why or how they'd connect.</div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              You knew the components but not the architecture. Practice drawing this end-to-end at least once — ingest → transform → feature store → serving layer. Being able to talk through the data flow step by step will make a big difference.
+            </div>
+          </div>
+        </div>
+
+        <div class="qb-item">
+          <div class="qb-head" onclick="this.parentElement.classList.toggle('open')">
+            <div class="rating-dot strong"></div>
+            <div class="qb-question">How do you stay current with developments in AI and ML?</div>
+            <div class="rating-pill strong">Strong</div>
+            <i class="ti ti-chevron-down qb-chevron" aria-hidden="true"></i>
+          </div>
+          <div class="qb-body">
+            <div class="qb-summary">Named specific sources — Hugging Face blog, Andrej Karpathy's content, and Papers With Code. Mentioned a recent paper they read on efficient fine-tuning. Felt genuine, not rehearsed.</div>
+            <div class="qb-coaching">
+              <strong>COACHING NOTE</strong>
+              Great answer. Specific sources and a recent example make this completely credible. Nothing to change.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Communication Patterns</div>
+      <div class="patterns-list">
+
+        <div class="pattern-card">
+          <div class="pattern-icon positive"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="pattern-name">Grounds abstract claims with specifics</div>
+            <div class="pattern-obs">Multiple times you followed up a general statement with a concrete example — e.g. after saying "I focused on model accuracy" you immediately said "specifically we went from 71% to 83% F1 on the validation set." This makes answers credible and memorable.</div>
+          </div>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-icon negative"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+          <div>
+            <div class="pattern-name">Answers keep going after the point is made</div>
+            <div class="pattern-obs">In at least 3 answers, you reached your conclusion and then continued talking — looping back or adding context that diluted the main point. For example, after cleanly explaining the NLP project, you continued for another 40 seconds reiterating what you'd already said.</div>
+            <div class="pattern-tip">Try this: when you feel like you've answered the question, stop. Silence is fine. Interviewers will ask follow-ups if they want more.</div>
+          </div>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-icon negative"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+          <div>
+            <div class="pattern-name">Stops at the problem, skips the solution</div>
+            <div class="pattern-obs">On two questions involving challenges or failures, you gave detailed context about what went wrong but didn't complete the story with what you did and what happened. Interviewers are specifically looking for the action and outcome parts.</div>
+            <div class="pattern-tip">Before answering challenge questions, remind yourself: situation is just context. What they want is: what did YOU do, and what was the result?</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Your Action Plan</div>
+      <div class="action-list">
+        <div class="action-item">
+          <div class="action-num">1</div>
+          <div class="action-text">Prepare a structured answer for "describe a challenge you faced." Use this template: what was the situation, what did you specifically do, what was the outcome. Practice it out loud until you stop at the outcome and don't keep going.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">2</div>
+          <div class="action-text">Build a mental model of an end-to-end ML data pipeline — ingest, transform, feature store, serving. Draw it once, then practice explaining it verbally in under 90 seconds. You know the components; you just need the architecture story.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">3</div>
+          <div class="action-text">Prepare a concrete debugging answer for production model issues. Think of a real scenario (even from a course or project), walk through how you'd detect, isolate, and fix a performance drop. Name at least one monitoring tool or metric.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">4</div>
+          <div class="action-text">Practice answer timing. Record yourself answering 3 questions and listen back. Your target is 60–90 seconds per answer. When you feel done, stop — the loop-back habit is costing you clarity points.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Topics to Prepare Before the Real Interview</div>
+      <div class="prep-list">
+        <div class="prep-item">
+          <div class="prep-dot"></div>
+          <div>
+            <div class="prep-topic">Model monitoring and observability in production</div>
+            <div class="prep-why">This topic didn't come up today but is standard for AI Developer roles — expect questions on drift detection, alerting, and how you'd know when a model needs retraining.</div>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-dot"></div>
+          <div>
+            <div class="prep-topic">System design for ML APIs (latency, scaling, fallbacks)</div>
+            <div class="prep-why">The role involves serving models in production. You'll likely be asked how you'd handle high traffic, slow inference, or model failures — prepare at least one design sketch.</div>
+          </div>
+        </div>
+        <div class="prep-item">
+          <div class="prep-dot"></div>
+          <div>
+            <div class="prep-topic">Your approach to model evaluation beyond accuracy</div>
+            <div class="prep-why">Interviewers for AI roles often probe whether you think about fairness, calibration, or business metrics — not just F1. Have a position on this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const fills = document.querySelectorAll('.dim-bar-fill');
+  fills.forEach(f => {
+    const w = f.style.width;
+    f.style.width = '0';
+    setTimeout(() => { f.style.transition = 'width 0.9s ease'; f.style.width = w; }, 300);
+  });
+  const barFill = document.querySelector('.bar-fill');
+  if (barFill) {
+    const w = barFill.style.width;
+    barFill.style.width = '0';
+    setTimeout(() => { barFill.style.width = w; }, 200);
+  }
+</script>

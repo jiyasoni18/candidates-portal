@@ -1,0 +1,24 @@
+# Core Web Framework
+fastapi
+uvicorn
+python-multipart
+
+# Database
+asyncpg
+
+# Data Validation & Settings
+pydantic[email]
+pydantic-settings
+
+# Utilities & Parsing
+aiofiles
+httpx
+python-dotenv
+PyMuPDF
+
+# LiveKit & Agents
+livekit-api
+livekit-agents[google,images,sarvam,silero,turn-detector]
+livekit-plugins-noise-cancellation
+livekit-plugins-silero
+livekit-plugins-turn-detector
